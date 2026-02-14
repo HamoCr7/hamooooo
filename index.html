@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Samoka 💝 Happy Valentine's Day!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: -80px; /* Hidden by default */
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            transition: top 0.4s ease;
+        }
+
+        .nav:hover {
+            top: 0; /* Slide down on hover */
+        }
+
+        /* Show nav when mouse is near top */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        body:hover .nav {
+            pointer-events: auto;
+        }
+
+        .nav button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav button.active {
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b9d 100%);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 50px 20px 50px; /* Less top padding since nav is hidden */
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.3); }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.6), 0 0 30px rgba(255,107,157,0.4); }
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            line-height: 1.8;
+        }
+
+        /* Welcome Page */
+        .flower-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 0 auto 40px;
+            animation: floatFlower 3s ease-in-out infinite;
+        }
+
+        .rose {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+        }
+
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff1744 0%, #c2185b 100%);
+            border-radius: 50% 50% 50% 0;
+            transform-origin: bottom left;
+            animation: petalBloom 2s ease-out forwards;
+            opacity: 0;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); animation-delay: 0.1s; }
+        .petal:nth-child(2) { transform: rotate(72deg); animation-delay: 0.2s; }
+        .petal:nth-child(3) { transform: rotate(144deg); animation-delay: 0.3s; }
+        .petal:nth-child(4) { transform: rotate(216deg); animation-delay: 0.4s; }
+        .petal:nth-child(5) { transform: rotate(288deg); animation-delay: 0.5s; }
+
+        .center {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #d32f2f 0%, #7b1fa2 100%);
+            border-radius: 50%;
+            top: 15px;
+            left: 5px;
+            animation: centerGrow 1s ease-out 0.6s forwards;
+            transform: scale(0);
+        }
+
+        .stem {
+            position: absolute;
+            width: 8px;
+            height: 180px;
+            background: linear-gradient(to bottom, #2e7d32 0%, #1b5e20 100%);
+            top: 70px;
+            left: 20px;
+            border-radius: 4px;
+            animation: stemGrow 1.5s ease-out forwards;
+            transform-origin: top;
+            transform: scaleY(0);
+        }
+
+        .leaf {
+            position: absolute;
+            width: 50px;
+            height: 30px;
+            background: linear-gradient(135deg, #43a047 0%, #2e7d32 100%);
+            border-radius: 0 50% 50% 0;
+            animation: leafGrow 1s ease-out forwards;
+            transform-origin: left;
+            transform: scale(0);
+        }
+
+        .leaf.left {
+            top: 140px;
+            left: -25px;
+            animation-delay: 1.2s;
+        }
+
+        .leaf.right {
+            top: 180px;
+            right: -25px;
+            transform: scaleX(-1) scale(0);
+            animation-delay: 1.4s;
+        }
+
+        @keyframes petalBloom { to { opacity: 1; } }
+        @keyframes centerGrow { to { transform: scale(1); } }
+        @keyframes stemGrow { to { transform: scaleY(1); } }
+        @keyframes leafGrow { to { transform: scale(1); } }
+        @keyframes floatFlower {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Heart Animation */
+        .heart-container {
+            position: relative;
+            margin: 40px auto;
+            animation: heartFloat 2s ease-in-out infinite;
+        }
+
+        .heart {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            border-radius: 75px 75px 0 0;
+        }
+
+        .heart:before {
+            left: 75px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart:after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Music Player */
+        .music-player {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px auto;
+            max-width: 450px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .song-title {
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .music-note {
+            font-size: 2rem;
+            animation: musicFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes musicFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .volume-control {
+            margin-top: 20px;
+        }
+
+        input[type="range"] {
+            width: 200px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        /* Love Counter */
+        .love-meter {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .meter-fill {
+            width: 100%;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .meter-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b9d 0%, #ffd700 100%);
+            width: 100%;
+            animation: fillMeter 3s ease-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fillMeter {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        /* Quotes Page */
+        .quote-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 700px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .quote-text {
+            color: #fff;
+            font-size: 1.8rem;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Memory Lane */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .memory-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+
+        .memory-emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .memory-title {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .memory-desc {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Games Container */
+        .game-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 600px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .heart-catch-game {
+            position: relative;
+            height: 400px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 2rem;
+            cursor: pointer;
+            animation: fall 3s linear;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(400px); }
+        }
+
+        .score-board {
+            color: #fff;
+            font-size: 2rem;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        /* Quiz Game */
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 107, 157, 0.5);
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            animation: pulse 0.5s ease;
+        }
+
+        .quiz-option.wrong {
+            background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Memory Match Game */
+        .memory-match-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        .memory-card-game {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .memory-card-game.flipped {
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .memory-card-game.matched {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            cursor: default;
+        }
+
+        /* Puzzle Game */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 5px;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        .puzzle-tile {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c2185b 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .puzzle-tile:hover {
+            transform: scale(1.05);
+        }
+
+        .puzzle-tile.empty {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Prize Popup */
+        .prize-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b9d 100%);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            z-index: 10001;
+            text-align: center;
+            animation: popIn 0.5s ease;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .prize-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+        }
+
+        /* Wishes Page */
+        .wish-card {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.3) 0%, rgba(194, 24, 91, 0.3) 100%);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .wish-text {
+            color: #fff;
+            font-size: 1.4rem;
+            line-height: 2;
+            margin: 20px 0;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float 15s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            animation: sparkleAnim 1s ease-out forwards;
+            z-index: 9999;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 1;
+                transform: scale(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.5) rotate(180deg);
+            }
+        }
+
+        /* Letter Page */
+        .letter {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            border-radius: 20px;
+            padding: 50px;
+            margin: 30px auto;
+            max-width: 700px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            font-family: 'Courier New', monospace;
+            line-height: 2;
+            text-align: left;
+        }
+
+        .letter-title {
+            color: #c2185b;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #764ba2;
+            font-size: 1.3rem;
+        }
+
+        .music-status {
+            color: #ffd700;
+            margin-top: 15px;
+            font-size: 1rem;
+            min-height: 25px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .message { font-size: 1.2rem; }
+            .nav { padding: 10px; gap: 10px; }
+            .nav button { padding: 8px 15px; font-size: 0.9rem; }
+            .quote-text { font-size: 1.4rem; }
+            .memory-grid { grid-template-columns: 1fr; }
+            .puzzle-grid { 
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+            }
+            .memory-match-grid { grid-template-columns: repeat(4, 70px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Prize Popup -->
+    <div class="prize-overlay" id="prizeOverlay"></div>
+    <div class="prize-popup" id="prizePopup">
+        <h2 style="color: white; font-size: 2.5rem; margin-bottom: 20px;">🎉 CONGRATULATIONS! 🎉</h2>
+        <p style="color: white; font-size: 1.5rem; margin: 20px 0;" id="prizeMessage"></p>
+        <button onclick="closePrize()" style="margin-top: 20px; background: white; color: #ff6b9d;">✨ Yay! ✨</button>
+    </div>
+
+    <!-- Navigation Trigger Area (invisible hover zone) -->
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 60px; z-index: 998;" onmouseenter="showNav()" onmouseleave="hideNav()"></div>
+
+    <!-- Navigation -->
+    <div class="nav" id="mainNav">
+        <button onclick="showPage('welcome')" class="active">🏠 Home</button>
+        <button onclick="showPage('quotes')">💭 Quotes</button>
+        <button onclick="showPage('memories')">📸 Memories</button>
+        <button onclick="showPage('games')">🎮 Games</button>
+        <button onclick="showPage('puzzle')">🧩 Puzzle</button>
+        <button onclick="showPage('quiz')">❓ Love Quiz</button>
+        <button onclick="showPage('match')">🎴 Match</button>
+        <button onclick="showPage('wishes')">🌟 Wishes</button>
+        <button onclick="showPage('letter')">💌 Letter</button>
+    </div>
+
+    <!-- Welcome Page -->
+    <div id="welcome" class="page active">
+        <div class="container">
+            <h1>Happy Valentine's Day, Samoka! 💝</h1>
+            <p class="message">To the one who makes my heart skip a beat! ✨</p>
+
+            <div class="flower-container">
+                <div class="rose">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="center"></div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="heart-container">
+                <div class="heart"></div>
+            </div>
+
+            <!-- Music Player -->
+            <div class="music-player">
+                <div class="music-note">🎵</div>
+                <div class="song-title">💕 Ultra-Romantic Soundscape 💕</div>
+                <p style="color: rgba(255,255,255,0.8); margin: 10px 0;">8 layers of pure emotion and love for you, Samoka 💖</p>
+                <div class="controls">
+                    <button id="playBtn" onclick="toggleMusic()">▶️ Play Music</button>
+                    <button onclick="stopMusic()">⏹️ Stop</button>
+                </div>
+                <div class="volume-control">
+                    <label style="color: white; font-size: 1.1rem;">Volume:</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50" oninput="changeVolume(this.value)">
+                </div>
+                <div class="music-status" id="musicStatus">
+                    Click Play to start the romantic music! 🎵
+                </div>
+            </div>
+
+            <div class="love-meter">
+                <h2 style="color: #fff; margin-bottom: 20px;">Love Level for Samoka</h2>
+                <div class="meter-fill">
+                    <div class="meter-bar">INFINITE 💖</div>
+                </div>
+                <p style="color: #fff; font-size: 1.3rem;">
+                    Beyond any measurement! 💫
+                </p>
+            </div>
+
+            <p class="message" style="font-size: 1.3rem; margin-top: 40px;">
+                Explore the navigation above for surprises, games, and heartfelt messages! 🎁
+            </p>
+        </div>
+    </div>
+
+    <!-- Quotes Page -->
+    <div id="quotes" class="page">
+        <div class="container">
+            <h1>Beautiful Words for You 💫</h1>
+            
+            <div class="quote-box" style="animation-delay: 0s;">
+                <div class="quote-text">
+                    "In all the world, there is no heart for me like yours. In all the world, there is no love for you like mine."
+                </div>
+                <div class="quote-author">- Maya Angelou</div>
+            </div>
+
+            <div class="quote-box" style="animation-delay: 0.2s;">
+                <div class="quote-text">
+                    "You are my today and all of my tomorrows."
+                </div>
+                <div class="quote-author">- Leo Christopher</div>
+            </div>
+
+            <div class="quote-box" style="animation-delay: 0.4s;">
+                <div class="quote-text">
+                    "I love you not only for what you are, but for what I am when I am with you."
+                </div>
+                <div class="quote-author">- Roy Croft</div>
+            </div>
+
+            <div class="quote-box" style="animation-delay: 0.6s;">
+                <div class="quote-text">
+                    "The best love is the kind that awakens the soul and makes us reach for more."
+                </div>
+                <div class="quote-author">- The Notebook</div>
+            </div>
+
+            <div class="quote-box" style="animation-delay: 0.8s;">
+                <div class="quote-text">
+                    "When I saw you I fell in love, and you smiled because you knew."
+                </div>
+                <div class="quote-author">- Arrigo Boito</div>
+            </div>
+
+            <div class="quote-box" style="animation-delay: 1s; background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 157, 0.3));">
+                <div class="quote-text">
+                    "Samoka, being with you feels like coming home. You're my favorite person, my comfort, and my heart. Thank you for being you! 💕"
+                </div>
+                <div class="quote-author">- Forever Yours</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Lane Page -->
+    <div id="memories" class="page">
+        <div class="container">
+            <h1>Our Beautiful Moments 📸</h1>
+            <p class="message">Every moment with you is precious! ✨</p>
+
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <div class="memory-emoji">😂</div>
+                    <div class="memory-title">Endless Laughter</div>
+                    <div class="memory-desc">
+                        Those moments when we laugh until our stomachs hurt and tears stream down!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">🌙</div>
+                    <div class="memory-title">Late Night Talks</div>
+                    <div class="memory-desc">
+                        Deep conversations at 3 AM about life, dreams, and everything in between.
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">☕</div>
+                    <div class="memory-title">Coffee Dates</div>
+                    <div class="memory-desc">
+                        Those cozy moments sharing coffee and meaningful conversations together!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">🎵</div>
+                    <div class="memory-title">Music Moments</div>
+                    <div class="memory-desc">
+                        Singing our hearts out to our favorite songs like nobody's watching!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">🤗</div>
+                    <div class="memory-title">Warm Embraces</div>
+                    <div class="memory-desc">
+                        Those hugs that make everything feel right in the world!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">✨</div>
+                    <div class="memory-title">Random Adventures</div>
+                    <div class="memory-desc">
+                        Spontaneous plans that turn into the most magical memories ever!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">💭</div>
+                    <div class="memory-title">Inside Jokes</div>
+                    <div class="memory-desc">
+                        All those jokes that only we understand and make us crack up instantly!
+                    </div>
+                </div>
+
+                <div class="memory-card">
+                    <div class="memory-emoji">🌟</div>
+                    <div class="memory-title">Dream Sharing</div>
+                    <div class="memory-desc">
+                        Building our futures together and supporting each other's biggest dreams!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Heart Catch Game Page -->
+    <div id="games" class="page">
+        <div class="container">
+            <h1>Catch Hearts for Samoka! 💕</h1>
+            <p class="message">Click the falling hearts! Reach 20 for a special prize! 🎁</p>
+
+            <div class="game-container">
+                <div class="score-board">Score: <span id="score">0</span> / 20 💖</div>
+                <div class="heart-catch-game" id="gameArea" onclick="catchHeart(event)">
+                    <p style="color: white; padding: 20px; font-size: 1.2rem;">
+                        Click START to begin!
+                    </p>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button onclick="startGame()" id="gameBtn">🎯 START GAME</button>
+                    <button onclick="stopGame()" style="background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);">⏸️ STOP</button>
+                </div>
+            </div>
+
+            <div class="game-container" style="margin-top: 40px;">
+                <h2 style="color: #fff; margin-bottom: 20px;">💝 Why Samoka is Special 💝</h2>
+                <div id="complimentBox" style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; min-height: 100px;">
+                    <p style="color: #fff; font-size: 1.5rem; line-height: 1.8;" id="compliment">
+                        Click the button! 👇
+                    </p>
+                </div>
+                <button onclick="showCompliment()" style="margin-top: 20px;">
+                    ✨ Tell Me Something Sweet! ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Puzzle Game Page -->
+    <div id="puzzle" class="page">
+        <div class="container">
+            <h1>Love Puzzle Challenge 🧩</h1>
+            <p class="message">Solve the puzzle to unlock a special message! Complete it to win a prize! 🎁</p>
+
+            <div class="game-container">
+                <div class="score-board">Moves: <span id="puzzleMoves">0</span></div>
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+                <div style="margin-top: 20px;">
+                    <button onclick="initPuzzle()">🔄 New Puzzle</button>
+                    <button onclick="solvePuzzle()" style="background: linear-gradient(135deg, #ffd700 0%, #ff6b9d 100%);">💡 Hint</button>
+                </div>
+                <p style="color: white; margin-top: 20px; font-size: 1.1rem;">
+                    Arrange the numbers from 1-8 in order!
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Quiz Page -->
+    <div id="quiz" class="page">
+        <div class="container">
+            <h1>Love & Romance Quiz! ❓</h1>
+            <p class="message">Answer 5 questions correctly to win a special prize! 🎁</p>
+
+            <div class="game-container">
+                <div class="score-board">Score: <span id="quizScore">0</span> / 5</div>
+                <div id="quizContainer">
+                    <h2 style="color: white; margin-bottom: 30px;" id="quizQuestion">Click Start Quiz!</h2>
+                    <div id="quizOptions"></div>
+                </div>
+                <button onclick="startQuiz()" id="quizBtn" style="margin-top: 30px;">🎯 Start Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Memory Match Game Page -->
+    <div id="match" class="page">
+        <div class="container">
+            <h1>Memory Match Challenge! 🎴</h1>
+            <p class="message">Match all pairs to win a prize! Find 8 matching pairs! 🎁</p>
+
+            <div class="game-container">
+                <div class="score-board">Pairs Found: <span id="matchScore">0</span> / 8</div>
+                <div class="memory-match-grid" id="matchGrid"></div>
+                <button onclick="initMatchGame()" style="margin-top: 20px;">🔄 New Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishes Page -->
+    <div id="wishes" class="page">
+        <div class="container">
+            <h1>My Wishes for You, Samoka 🌟</h1>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    🌸 May you always find reasons to smile, even on the toughest days.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    ✨ May all your dreams come true, one beautiful step at a time.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    💪 May you always remember how strong, capable, and amazing you are.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    🌈 May your life be filled with colors, adventures, and endless joy.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    💕 May every day bring you closer to your heart's deepest desires.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    🌟 May you always feel cherished, valued, and deeply loved.
+                </div>
+            </div>
+
+            <div class="wish-card">
+                <div class="wish-text">
+                    🎯 May success find you in everything you do, because you deserve the absolute best.
+                </div>
+            </div>
+
+            <div class="wish-card" style="background: linear-gradient(135deg, rgba(255, 215, 0, 0.4) 0%, rgba(255, 107, 157, 0.4) 100%);">
+                <div class="wish-text" style="font-size: 1.6rem;">
+                    🌺 And most importantly, may you always know how incredibly special and deeply loved you are! 🌺
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Page -->
+    <div id="letter" class="page">
+        <div class="container">
+            <h1>A Letter to Samoka 💌</h1>
+            
+            <div class="letter">
+                <div class="letter-title">My Dearest Samoka,</div>
+                
+                <p>
+                    This Valentine's Day, I wanted to create something special that shows just how much you mean to me. Words often feel inadequate when trying to express what's in my heart, but I'll try my best.
+                </p>
+                
+                <p>
+                    You came into my life and changed everything. You've shown me what it means to truly care for someone, to laugh until my cheeks hurt, and to feel completely understood. With you, I can be my authentic self without any fear of judgment.
+                </p>
+                
+                <p>
+                    I remember all those times we've shared - the late-night conversations that last until dawn, the spontaneous adventures that become our favorite memories, the quiet moments that speak louder than words. Every single one of these moments is treasured in my heart.
+                </p>
+                
+                <p>
+                    Thank you for:
+                    <br>✨ Being yourself - genuine, beautiful, and irreplaceable
+                    <br>💕 Your patience and understanding
+                    <br>🌟 Making ordinary days feel extraordinary
+                    <br>🤗 Your warmth that makes everything better
+                    <br>💪 Believing in me even when I doubt myself
+                </p>
+                
+                <p>
+                    Life is infinitely brighter, more meaningful, and more beautiful with you in it. You make me want to be better, to dream bigger, and to love deeper.
+                </p>
+                
+                <p>
+                    So here's to us - to every laugh we've shared, every adventure we've taken, every moment we've treasured, and every dream we're building together. You're not just special to me, Samoka. You're everything.
+                </p>
+                
+                <p>
+                    Happy Valentine's Day to the most incredible person I know! 💝
+                </p>
+                
+                <p>
+                    I hope this website made you smile at least half as much as you make me smile every single day.
+                </p>
+                
+                <div class="signature">
+                    Forever and always,<br>
+                    With all my heart 💕<br>
+                    Yours
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Music Generator
+        let audioContext = null;
+        let oscillator = null;
+        let gainNode = null;
+        let isPlaying = false;
+        let musicInterval = null;
+
+        // ULTRA ROMANTIC SOUNDSCAPE - Multiple emotional layers
+        let oscillators = [];
+        let intervals = [];
+        
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                gainNode = audioContext.createGain();
+                gainNode.connect(audioContext.destination);
+                gainNode.gain.value = 0.4;
+            }
+        }
+
+        function createLushPad() {
+            // Rich, lush romantic chord progression
+            const chords = [
+                [261.63, 329.63, 392.00, 493.88], // C major 7 - hopeful
+                [293.66, 369.99, 440.00, 554.37], // D minor 7 - longing
+                [246.94, 311.13, 369.99, 466.16], // B diminished - tension
+                [261.63, 329.63, 392.00, 493.88]  // C major 7 - resolution
+            ];
+            let chordIndex = 0;
+            
+            const chordInterval = setInterval(() => {
+                if (isPlaying) {
+                    const chord = chords[chordIndex];
+                    
+                    chord.forEach((freq, i) => {
+                        const osc = audioContext.createOscillator();
+                        const oscGain = audioContext.createGain();
+                        
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        
+                        oscGain.gain.value = 0;
+                        oscGain.gain.linearRampToValueAtTime(0.04, audioContext.currentTime + 1);
+                        oscGain.gain.linearRampToValueAtTime(0.03, audioContext.currentTime + 3);
+                        oscGain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 4);
+                        
+                        osc.connect(oscGain);
+                        oscGain.connect(gainNode);
+                        
+                        osc.start(audioContext.currentTime);
+                        osc.stop(audioContext.currentTime + 4);
+                    });
+                    
+                    chordIndex = (chordIndex + 1) % chords.length;
+                }
+            }, 4000);
+            
+            intervals.push(chordInterval);
+        }
+
+        function createHeartbeat() {
+            // Subtle heartbeat bass rhythm - VERY romantic
+            const heartbeatInterval = setInterval(() => {
+                if (isPlaying) {
+                    // First beat
+                    const osc1 = audioContext.createOscillator();
+                    const gain1 = audioContext.createGain();
+                    osc1.type = 'sine';
+                    osc1.frequency.value = 65.41; // C2
+                    gain1.gain.value = 0.08;
+                    gain1.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.3);
+                    osc1.connect(gain1);
+                    gain1.connect(gainNode);
+                    osc1.start(audioContext.currentTime);
+                    osc1.stop(audioContext.currentTime + 0.3);
+                    
+                    // Second beat (slightly softer)
+                    setTimeout(() => {
+                        if (isPlaying) {
+                            const osc2 = audioContext.createOscillator();
+                            const gain2 = audioContext.createGain();
+                            osc2.type = 'sine';
+                            osc2.frequency.value = 65.41;
+                            gain2.gain.value = 0.05;
+                            gain2.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.25);
+                            osc2.connect(gain2);
+                            gain2.connect(gainNode);
+                            osc2.start(audioContext.currentTime);
+                            osc2.stop(audioContext.currentTime + 0.25);
+                        }
+                    }, 400);
+                }
+            }, 1200);
+            
+            intervals.push(heartbeatInterval);
+        }
+
+        function createPassionateSwell() {
+            // Emotional swells that build and release - SMOOTH and clean
+            const swellInterval = setInterval(() => {
+                if (isPlaying) {
+                    const frequencies = [392.00, 493.88, 587.33]; // G, B, D
+                    
+                    frequencies.forEach((freq, i) => {
+                        setTimeout(() => {
+                            const osc = audioContext.createOscillator();
+                            const oscGain = audioContext.createGain();
+                            
+                            // Use SINE for smooth emotional swells
+                            osc.type = 'sine';
+                            osc.frequency.value = freq;
+                            
+                            oscGain.gain.value = 0;
+                            oscGain.gain.linearRampToValueAtTime(0.04, audioContext.currentTime + 2);
+                            oscGain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 5);
+                            
+                            osc.connect(oscGain);
+                            oscGain.connect(gainNode);
+                            
+                            osc.start(audioContext.currentTime);
+                            osc.stop(audioContext.currentTime + 5);
+                        }, i * 500);
+                    });
+                }
+            }, 8000);
+            
+            intervals.push(swellInterval);
+        }
+
+        function createCrystalChimes() {
+            // Magical high frequency chimes - like stars
+            const chimeNotes = [1046.50, 1174.66, 1318.51, 1567.98, 1975.53];
+            
+            const chimeInterval = setInterval(() => {
+                if (isPlaying && Math.random() > 0.3) {
+                    const freq = chimeNotes[Math.floor(Math.random() * chimeNotes.length)];
+                    const osc = audioContext.createOscillator();
+                    const oscGain = audioContext.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    
+                    oscGain.gain.value = 0.02;
+                    oscGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(gainNode);
+                    
+                    osc.start(audioContext.currentTime);
+                    osc.stop(audioContext.currentTime + 2);
+                }
+            }, 1500);
+            
+            intervals.push(chimeInterval);
+        }
+
+        function createStringSection() {
+            // Rich sustained notes with CLEAN tone (no buzz)
+            const stringNotes = [196.00, 246.94, 293.66, 329.63]; // G3, B3, D4, E4
+            
+            const stringInterval = setInterval(() => {
+                if (isPlaying) {
+                    const note = stringNotes[Math.floor(Math.random() * stringNotes.length)];
+                    const osc = audioContext.createOscillator();
+                    const oscGain = audioContext.createGain();
+                    
+                    // Use SINE wave for clean, pure tone - NO BUZZING
+                    osc.type = 'sine';
+                    osc.frequency.value = note;
+                    
+                    // Add gentle vibrato for emotion WITHOUT harshness
+                    const vibrato = audioContext.createOscillator();
+                    const vibratoGain = audioContext.createGain();
+                    vibrato.frequency.value = 4; // 4Hz gentle vibrato
+                    vibratoGain.gain.value = 2; // Very subtle pitch variation
+                    vibrato.connect(vibratoGain);
+                    vibratoGain.connect(osc.frequency);
+                    
+                    oscGain.gain.value = 0;
+                    oscGain.gain.linearRampToValueAtTime(0.012, audioContext.currentTime + 1);
+                    oscGain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 6);
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(gainNode);
+                    
+                    vibrato.start(audioContext.currentTime);
+                    osc.start(audioContext.currentTime);
+                    osc.stop(audioContext.currentTime + 6);
+                    vibrato.stop(audioContext.currentTime + 6);
+                }
+            }, 6000); // Less frequent for cleaner sound
+            
+            intervals.push(stringInterval);
+        }
+
+        function createTenderArpeggio() {
+            // Delicate cascading notes like raindrops
+            const arpPatterns = [
+                [523.25, 659.25, 783.99, 987.77], // C, E, G, B - ascending
+                [987.77, 783.99, 659.25, 523.25], // Descending
+                [523.25, 783.99, 659.25, 987.77]  // Mixed
+            ];
+            let patternIndex = 0;
+            
+            const arpInterval = setInterval(() => {
+                if (isPlaying) {
+                    const pattern = arpPatterns[patternIndex];
+                    
+                    pattern.forEach((freq, i) => {
+                        setTimeout(() => {
+                            if (isPlaying) {
+                                const osc = audioContext.createOscillator();
+                                const oscGain = audioContext.createGain();
+                                
+                                osc.type = 'triangle';
+                                osc.frequency.value = freq;
+                                
+                                oscGain.gain.value = 0.03;
+                                oscGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1);
+                                
+                                osc.connect(oscGain);
+                                oscGain.connect(gainNode);
+                                
+                                osc.start(audioContext.currentTime);
+                                osc.stop(audioContext.currentTime + 1);
+                            }
+                        }, i * 400);
+                    });
+                    
+                    patternIndex = (patternIndex + 1) % arpPatterns.length;
+                }
+            }, 3000);
+            
+            intervals.push(arpInterval);
+        }
+
+        function createDreamyPad() {
+            // Evolving dreamy background
+            const dreamyFreqs = [130.81, 164.81, 196.00]; // C3, E3, G3
+            
+            dreamyFreqs.forEach(freq => {
+                const osc = audioContext.createOscillator();
+                const oscGain = audioContext.createGain();
+                
+                osc.type = 'sine';
+                osc.frequency.value = freq;
+                
+                // Slow fade in
+                oscGain.gain.value = 0;
+                oscGain.gain.linearRampToValueAtTime(0.025, audioContext.currentTime + 3);
+                
+                osc.connect(oscGain);
+                oscGain.connect(gainNode);
+                
+                osc.start(audioContext.currentTime);
+                oscillators.push({ osc, gain: oscGain });
+                
+                // Gentle pulsing
+                const pulseInterval = setInterval(() => {
+                    if (isPlaying) {
+                        oscGain.gain.cancelScheduledValues(audioContext.currentTime);
+                        oscGain.gain.setValueAtTime(oscGain.gain.value, audioContext.currentTime);
+                        oscGain.gain.linearRampToValueAtTime(0.03, audioContext.currentTime + 2);
+                        oscGain.gain.linearRampToValueAtTime(0.02, audioContext.currentTime + 4);
+                    }
+                }, 4000);
+                
+                intervals.push(pulseInterval);
+            });
+        }
+
+        function createBreathEffect() {
+            // Subtle breathing-like volume swells
+            const breathInterval = setInterval(() => {
+                if (isPlaying && gainNode) {
+                    gainNode.gain.cancelScheduledValues(audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(gainNode.gain.value, audioContext.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.45, audioContext.currentTime + 3);
+                    gainNode.gain.linearRampToValueAtTime(0.35, audioContext.currentTime + 6);
+                }
+            }, 6000);
+            
+            intervals.push(breathInterval);
+        }
+
+        function stopAllOscillators() {
+            oscillators.forEach(({ osc, gain }) => {
+                try {
+                    gain.gain.cancelScheduledValues(audioContext.currentTime);
+                    gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 1);
+                    osc.stop(audioContext.currentTime + 1);
+                } catch (e) {
+                    // Already stopped
+                }
+            });
+            oscillators = [];
+            
+            intervals.forEach(interval => clearInterval(interval));
+            intervals = [];
+            
+            if (gainNode) {
+                gainNode.gain.cancelScheduledValues(audioContext.currentTime);
+                gainNode.gain.value = 0.4;
+            }
+        }
+
+        function toggleMusic() {
+            const playBtn = document.getElementById('playBtn');
+            const status = document.getElementById('musicStatus');
+            
+            if (!isPlaying) {
+                initAudio();
+                isPlaying = true;
+                playBtn.innerHTML = '⏸️ Pause';
+                status.textContent = '💕 Deeply romantic atmosphere playing... 💕';
+                status.style.color = '#ff69b4';
+                
+                // Create ULTRA romantic multi-layered soundscape
+                createDreamyPad();          // Warm dreamy foundation
+                createLushPad();            // Rich chord progressions
+                createHeartbeat();          // Subtle heartbeat rhythm ❤️
+                createPassionateSwell();    // Emotional swells
+                createCrystalChimes();      // Magical sparkles
+                createStringSection();      // String-like sustained emotion
+                createTenderArpeggio();     // Delicate cascading notes
+                createBreathEffect();       // Breathing volume swells
+                
+                createSparkles();
+                showNotification('💕 ULTRA romantic atmosphere for Samoka! 💕');
+            } else {
+                isPlaying = false;
+                playBtn.innerHTML = '▶️ Play Music';
+                status.textContent = 'Music paused ⏸️';
+                status.style.color = '#ffd700';
+                
+                stopAllOscillators();
+            }
+        }
+
+        function stopMusic() {
+            const playBtn = document.getElementById('playBtn');
+            const status = document.getElementById('musicStatus');
+            
+            isPlaying = false;
+            playBtn.innerHTML = '▶️ Play Music';
+            status.textContent = 'Music stopped. Click Play to start! 🎵';
+            status.style.color = '#ffd700';
+            
+            stopAllOscillators();
+        }
+
+        function changeVolume(value) {
+            if (gainNode) {
+                gainNode.gain.value = value / 100;
+            }
+        }
+
+        // Navigation show/hide
+        function showNav() {
+            document.getElementById('mainNav').style.top = '0';
+        }
+
+        function hideNav() {
+            // Don't hide if mouse is over the nav itself
+            setTimeout(() => {
+                const nav = document.getElementById('mainNav');
+                if (!nav.matches(':hover')) {
+                    nav.style.top = '-80px';
+                }
+            }, 100);
+        }
+
+        // Keep nav visible when hovering over it
+        document.addEventListener('DOMContentLoaded', () => {
+            const nav = document.getElementById('mainNav');
+            nav.addEventListener('mouseenter', () => {
+                nav.style.top = '0';
+            });
+            nav.addEventListener('mouseleave', () => {
+                nav.style.top = '-80px';
+            });
+        });
+
+        // Create floating particles
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            document.body.appendChild(particle);
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.querySelectorAll('.nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            createSparkles();
+        }
+
+        // Sparkle Effect
+        function createSparkles() {
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = ['✨', '💖', '💕', '⭐', '🌟'][Math.floor(Math.random() * 5)];
+                    sparkle.style.left = (Math.random() * window.innerWidth) + 'px';
+                    sparkle.style.top = (Math.random() * window.innerHeight) + 'px';
+                    sparkle.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    document.body.appendChild(sparkle);
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }, i * 80);
+            }
+        }
+
+        // Click anywhere for hearts
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav') && !e.target.closest('button') && !e.target.closest('.heart-catch-game') && !e.target.closest('.quiz-option') && !e.target.closest('.memory-card-game') && !e.target.closest('.puzzle-tile')) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.textContent = '💖';
+                sparkle.style.left = e.pageX + 'px';
+                sparkle.style.top = e.pageY + 'px';
+                sparkle.style.fontSize = '35px';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        });
+
+        // Heart Catch Game
+        let gameInterval;
+        let score = 0;
+        let gameRunning = false;
+
+        function startGame() {
+            if (gameRunning) return;
+            gameRunning = true;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('gameArea').innerHTML = '';
+            document.getElementById('gameBtn').textContent = '🎮 GAME RUNNING...';
+            
+            gameInterval = setInterval(() => {
+                createFallingHeart();
+            }, 700);
+
+            showNotification('Catch the hearts! Reach 20 for a prize! 💕');
+        }
+
+        function stopGame() {
+            gameRunning = false;
+            clearInterval(gameInterval);
+            document.getElementById('gameBtn').textContent = '🎯 START GAME';
+        }
+
+        function createFallingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'falling-heart';
+            heart.textContent = ['💖', '💕', '💗', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 90 + '%';
+            heart.style.top = '0px';
+            
+            const gameArea = document.getElementById('gameArea');
+            gameArea.appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.remove();
+                }
+            }, 3000);
+        }
+
+        function catchHeart(event) {
+            if (!gameRunning) return;
+            
+            const clickedElement = event.target;
+            if (clickedElement.classList.contains('falling-heart')) {
+                score++;
+                document.getElementById('score').textContent = score;
+                clickedElement.remove();
+                
+                const celebrate = document.createElement('div');
+                celebrate.textContent = '+1 ✨';
+                celebrate.style.position = 'fixed';
+                celebrate.style.left = event.clientX + 'px';
+                celebrate.style.top = event.clientY + 'px';
+                celebrate.style.color = '#ffd700';
+                celebrate.style.fontSize = '2rem';
+                celebrate.style.fontWeight = 'bold';
+                celebrate.style.pointerEvents = 'none';
+                celebrate.style.animation = 'sparkleAnim 0.8s ease-out forwards';
+                document.body.appendChild(celebrate);
+                setTimeout(() => celebrate.remove(), 800);
+
+                if (score === 20) {
+                    stopGame();
+                    showPrize("🎉 AMAZING! You caught 20 hearts! 💖<br><br>Prize: You get unlimited hugs from me whenever you want! 🤗");
+                }
+            }
+        }
+
+        // Compliments
+        const compliments = [
+            "Samoka, your smile lights up my entire world! 😊✨",
+            "You have the most beautiful heart and it shows in everything you do! 💝",
+            "Your kindness and warmth make every day better! 🌟",
+            "You're incredibly strong - even when you don't realize it! 💪",
+            "Your laugh is my favorite sound in the entire world! 😂",
+            "You're genuine and real - never change that! 💯",
+            "Your presence makes everything feel right! ☀️",
+            "You make me want to be a better person! 💕",
+            "Your eyes hold entire galaxies! ✨",
+            "Being with you feels like home! 🏡💖",
+            "You're my favorite person to talk to about anything! 💭",
+            "Your intelligence and wit never cease to amaze me! 🧠",
+            "You're beautiful inside and out! 👑",
+            "You make ordinary moments extraordinary! 🌈",
+            "Simply put: You're absolutely perfect to me, Samoka! 💖"
+        ];
+
+        let lastComplimentIndex = -1;
+
+        function showCompliment() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * compliments.length);
+            } while (randomIndex === lastComplimentIndex);
+            
+            lastComplimentIndex = randomIndex;
+            document.getElementById('compliment').textContent = compliments[randomIndex];
+            createSparkles();
+        }
+
+        // Puzzle Game
+        let puzzleState = [];
+        let emptyIndex = 8;
+        let puzzleMoves = 0;
+
+        function initPuzzle() {
+            puzzleMoves = 0;
+            document.getElementById('puzzleMoves').textContent = puzzleMoves;
+            
+            puzzleState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            
+            for (let i = 0; i < 100; i++) {
+                const validMoves = getValidMoves();
+                const randomMove = validMoves[Math.floor(Math.random() * validMoves.length)];
+                moveTile(randomMove, false);
+            }
+            
+            renderPuzzle();
+        }
+
+        function getValidMoves() {
+            const moves = [];
+            const row = Math.floor(emptyIndex / 3);
+            const col = emptyIndex % 3;
+            
+            if (row > 0) moves.push(emptyIndex - 3);
+            if (row < 2) moves.push(emptyIndex + 3);
+            if (col > 0) moves.push(emptyIndex - 1);
+            if (col < 2) moves.push(emptyIndex + 1);
+            
+            return moves;
+        }
+
+        function moveTile(index, countMove = true) {
+            const temp = puzzleState[index];
+            puzzleState[index] = puzzleState[emptyIndex];
+            puzzleState[emptyIndex] = temp;
+            emptyIndex = index;
+            
+            if (countMove) {
+                puzzleMoves++;
+                document.getElementById('puzzleMoves').textContent = puzzleMoves;
+                
+                if (isPuzzleSolved()) {
+                    setTimeout(() => {
+                        showPrize("🎉 PUZZLE SOLVED! 💖<br><br>Prize: You get a special date planned just for you! 🌹");
+                    }, 500);
+                }
+            }
+        }
+
+        function renderPuzzle() {
+            const grid = document.getElementById('puzzleGrid');
+            grid.innerHTML = '';
+            
+            puzzleState.forEach((num, index) => {
+                const tile = document.createElement('div');
+                tile.className = 'puzzle-tile';
+                if (num === 0) {
+                    tile.classList.add('empty');
+                } else {
+                    tile.textContent = num;
+                    if (getValidMoves().includes(index)) {
+                        tile.onclick = () => {
+                            moveTile(index);
+                            renderPuzzle();
+                        };
+                    }
+                }
+                grid.appendChild(tile);
+            });
+        }
+
+        function isPuzzleSolved() {
+            for (let i = 0; i < 8; i++) {
+                if (puzzleState[i] !== i + 1) return false;
+            }
+            return true;
+        }
+
+        function solvePuzzle() {
+            showNotification('💡 Hint: Try moving tiles adjacent to the empty space!');
+        }
+
+        // Love Quiz
+        const quizQuestions = [
+            {
+                question: "What makes a relationship strong?",
+                options: ["Money", "Trust and Communication", "Looks", "Social Media"],
+                correct: 1
+            },
+            {
+                question: "What's the most important thing in love?",
+                options: ["Honesty", "Expensive gifts", "Being popular", "Having same hobbies"],
+                correct: 0
+            },
+            {
+                question: "How should you handle disagreements?",
+                options: ["Ignore them", "Talk it through calmly", "Get angry", "Give silent treatment"],
+                correct: 1
+            },
+            {
+                question: "What does true love mean?",
+                options: ["Controlling the other person", "Accepting them as they are", "Changing them", "Being jealous"],
+                correct: 1
+            },
+            {
+                question: "What's the best way to show you care?",
+                options: ["Posting on social media", "Being there in tough times", "Buying things", "Showing off"],
+                correct: 1
+            }
+        ];
+
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        let quizActive = false;
+
+        function startQuiz() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            quizActive = true;
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('quizBtn').style.display = 'none';
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (currentQuizQuestion >= quizQuestions.length) {
+                finishQuiz();
+                return;
+            }
+
+            const q = quizQuestions[currentQuizQuestion];
+            document.getElementById('quizQuestion').textContent = `Question ${currentQuizQuestion + 1}: ${q.question}`;
+            
+            const optionsDiv = document.getElementById('quizOptions');
+            optionsDiv.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => answerQuiz(index);
+                optionsDiv.appendChild(optionDiv);
+            });
+        }
+
+        function answerQuiz(selectedIndex) {
+            if (!quizActive) return;
+            
+            const q = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            if (selectedIndex === q.correct) {
+                options[selectedIndex].classList.add('correct');
+                quizScore++;
+                document.getElementById('quizScore').textContent = quizScore;
+            } else {
+                options[selectedIndex].classList.add('wrong');
+                options[q.correct].classList.add('correct');
+            }
+            
+            quizActive = false;
+            
+            setTimeout(() => {
+                currentQuizQuestion++;
+                quizActive = true;
+                showQuizQuestion();
+            }, 1500);
+        }
+
+        function finishQuiz() {
+            document.getElementById('quizQuestion').textContent = `Quiz Complete! You scored ${quizScore}/5!`;
+            document.getElementById('quizOptions').innerHTML = '';
+            document.getElementById('quizBtn').style.display = 'block';
+            document.getElementById('quizBtn').textContent = '🔄 Try Again';
+            
+            if (quizScore === 5) {
+                showPrize("🎉 PERFECT SCORE! 💖<br><br>Prize: You get to choose our next adventure together! 🗺️");
+            }
+        }
+
+        // Memory Match Game
+        const matchEmojis = ['💖', '💕', '💗', '💝', '🌹', '❤️', '💘', '💓'];
+        let matchCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let canFlip = true;
+
+        function initMatchGame() {
+            matchedPairs = 0;
+            flippedCards = [];
+            document.getElementById('matchScore').textContent = matchedPairs;
+            
+            matchCards = [...matchEmojis, ...matchEmojis]
+                .sort(() => Math.random() - 0.5)
+                .map((emoji, index) => ({
+                    id: index,
+                    emoji: emoji,
+                    flipped: false,
+                    matched: false
+                }));
+            
+            renderMatchGame();
+        }
+
+        function renderMatchGame() {
+            const grid = document.getElementById('matchGrid');
+            grid.innerHTML = '';
+            
+            matchCards.forEach((card, index) => {
+                const cardDiv = document.createElement('div');
+                cardDiv.className = 'memory-card-game';
+                
+                if (card.flipped || card.matched) {
+                    cardDiv.classList.add('flipped');
+                    cardDiv.textContent = card.emoji;
+                } else {
+                    cardDiv.textContent = '❓';
+                }
+                
+                if (card.matched) {
+                    cardDiv.classList.add('matched');
+                }
+                
+                cardDiv.onclick = () => flipCard(index);
+                grid.appendChild(cardDiv);
+            });
+        }
+
+        function flipCard(index) {
+            if (!canFlip || matchCards[index].flipped || matchCards[index].matched || flippedCards.length >= 2) {
+                return;
+            }
+            
+            matchCards[index].flipped = true;
+            flippedCards.push(index);
+            renderMatchGame();
+            
+            if (flippedCards.length === 2) {
+                canFlip = false;
+                setTimeout(checkMatch, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const [first, second] = flippedCards;
+            
+            if (matchCards[first].emoji === matchCards[second].emoji) {
+                matchCards[first].matched = true;
+                matchCards[second].matched = true;
+                matchedPairs++;
+                document.getElementById('matchScore').textContent = matchedPairs;
+                
+                if (matchedPairs === 8) {
+                    setTimeout(() => {
+                        showPrize("🎉 ALL PAIRS MATCHED! 💖<br><br>Prize: You get a handwritten love letter from me! 💌");
+                    }, 500);
+                }
+            } else {
+                matchCards[first].flipped = false;
+                matchCards[second].flipped = false;
+            }
+            
+            flippedCards = [];
+            canFlip = true;
+            renderMatchGame();
+        }
+
+        // Prize System
+        function showPrize(message) {
+            document.getElementById('prizeMessage').innerHTML = message;
+            document.getElementById('prizeOverlay').style.display = 'block';
+            document.getElementById('prizePopup').style.display = 'block';
+            createSparkles();
+            createSparkles();
+        }
+
+        function closePrize() {
+            document.getElementById('prizeOverlay').style.display = 'none';
+            document.getElementById('prizePopup').style.display = 'none';
+        }
+
+        // Notification System
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.top = '100px';
+            notification.style.left = '50%';
+            notification.style.transform = 'translateX(-50%)';
+            notification.style.background = 'rgba(255, 107, 157, 0.95)';
+            notification.style.color = 'white';
+            notification.style.padding = '20px 40px';
+            notification.style.borderRadius = '50px';
+            notification.style.fontSize = '1.2rem';
+            notification.style.fontWeight = 'bold';
+            notification.style.boxShadow = '0 8px 32px rgba(0,0,0,0.3)';
+            notification.style.zIndex = '10000';
+            notification.style.animation = 'fadeInDown 0.5s ease';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'fadeIn 0.5s ease reverse';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            initPuzzle();
+            initMatchGame();
+            console.log('Valentine\'s program loaded for Samoka! 💝');
+            setTimeout(() => {
+                showNotification('🎵 Click Play to hear romantic music! 🎵');
+            }, 2000);
+        });
+
+        // Auto sparkle every few seconds
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                createSparkles();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
